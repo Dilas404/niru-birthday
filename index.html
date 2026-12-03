@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Niru Manika ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen active">
+        <h1 class="fade-in">Hey Niru Manika… ❤️</h1>
+        <p class="fade-in delay-1">I have prepared something special just for you.</p>
+        <div class="gift-box fade-in delay-2" id="gift-box">
+            <div class="gift-lid"></div>
+            <div class="gift-box-body"></div>
+            <div class="gift-ribbon"></div>
+        </div>
+        <button id="open-btn" class="fade-in delay-3">Open Your Surprise</button>
+    </div>
+
+    <!-- Main Content (Hidden until opened) -->
+    <div id="main-content" class="hidden">
+        
+        <!-- Floating Hearts Background -->
+        <div id="hearts-container"></div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- 1. Music Player -->
+        <section class="section glass" id="music-section">
+            <h2>🎵 Our Song</h2>
+            <p class="subtitle">Press play to hear our melody</p>
+            <div class="visualizer" id="visualizer">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+            <audio id="audio-player" loop>
+                <!-- PUT YOUR SONG HERE: Replace 'our-song.mp3' with your file name -->
+                <source src="our-song.mp3" type="audio/mpeg">
+            </audio>
+            <div class="controls">
+                <button id="play-btn">▶ Play</button>
+                <button id="pause-btn">⏸ Pause</button>
+                <button id="stop-btn">⏹ Stop</button>
+            </div>
+        </section>
+
+        <!-- 2. Memories Gallery -->
+        <section class="section">
+            <h2>📸 Our Memories</h2>
+            <div class="gallery">
+                <div class="polaroid" onclick="openLightbox('photos/photo1.jpg', 'My favourite smile ❤️')">
+                    <img src="photos/photo1.jpg" alt="Memory 1" loading="lazy">
+                    <p>My favourite smile ❤️</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo2.jpg', 'Always matching your vibe ✨')">
+                    <img src="photos/photo2.jpg" alt="Memory 2" loading="lazy">
+                    <p>Always matching your vibe ✨</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo3.jpg', 'The way you look at me 🥺')">
+                    <img src="photos/photo3.jpg" alt="Memory 3" loading="lazy">
+                    <p>The way you look at me 🥺</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo4.jpg', 'Adventures with you 💫')">
+                    <img src="photos/photo4.jpg" alt="Memory 4" loading="lazy">
+                    <p>Adventures with you 💫</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo5.jpg', 'My favourite view 💜')">
+                    <img src="photos/photo5.jpg" alt="Memory 5" loading="lazy">
+                    <p>My favourite view 💜</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo6.jpg', 'Sweetest moments 🍬')">
+                    <img src="photos/photo6.jpg" alt="Memory 6" loading="lazy">
+                    <p>Sweetest moments 🍬</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo7.jpg', 'Just us two ❤️')">
+                    <img src="photos/photo7.jpg" alt="Memory 7" loading="lazy">
+                    <p>Just us two ❤️</p>
+                </div>
+                <div class="polaroid" onclick="openLightbox('photos/photo8.jpg', 'Forever my girl ♾️')">
+                    <img src="photos/photo8.jpg" alt="Memory 8" loading="lazy">
+                    <p>Forever my girl ♾️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox for Photos -->
+        <div id="lightbox" class="hidden" onclick="closeLightbox()">
+            <img id="lightbox-img" src="" alt="Full screen">
+            <p id="lightbox-caption"></p>
+        </div>
+
+        <!-- 3. Love Letter -->
+        <section class="section glass">
+            <h2>💌 A Letter For You</h2>
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="flap"></div>
+                <div class="body">
+                    <div class="letter-text" id="letter-content">
+                        <p>My Dearest Niru Manika,</p>
+                        <p>Happy Birthday, my love. Every day with you feels like a beautiful dream I never want to wake up from. You bring so much light, joy, and warmth into my life.</p>
+                        <p>I cherish every laugh, every silly moment, and every quiet second we share. You are my best friend, my greatest adventure, and my safest place.</p>
+                        <p>I love you more than words can say.</p>
+                        <p>Always yours,<br>❤️</p>
+                    </div>
+                </div>
+                <p class="tap-hint">Tap to open</p>
+            </div>
+        </section>
+
+        <!-- 4. Send Kisses -->
+        <section class="section">
+            <h2>💋 Send Me Kisses</h2>
+            <button id="kiss-btn" class="big-btn">Tap for a Surprise</button>
+        </section>
+
+        <!-- 5. Make A Wish -->
+        <section class="section glass">
+            <h2>🎂 Make A Wish</h2>
+            <p class="subtitle">Tap the candles to blow them out</p>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="wish-message" class="hidden">
+                <h3>Wish Granted! ✨</h3>
+                <p>May all your dreams come true, my love.</p>
+            </div>
+        </section>
+
+        <!-- 6. Countdown -->
+        <section class="section glass">
+            <h2>⏳ Our Journey</h2>
+            <p class="subtitle">We've been together for:</p>
+            <div class="timer" id="timer">
+                <div><span id="days">0</span><br>Days</div>
+                <div><span id="hours">0</span><br>Hours</div>
+                <div><span id="minutes">0</span><br>Mins</div>
+                <div><span id="seconds">0</span><br>Secs</div>
+            </div>
+        </section>
+
+        <!-- 7. Scratch Card -->
+        <section class="section">
+            <h2>🎟️ Scratch To Reveal</h2>
+            <div class="scratch-container">
+                <div class="scratch-card">
+                    <div class="scratch-secret">You are my favourite notification 📱❤️</div>
+                    <canvas class="scratch-canvas" width="300" height="150"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Open When Letters -->
+        <section class="section glass">
+            <h2>💌 Open When...</h2>
+            <div class="open-when-grid">
+                <div class="ow-envelope" onclick="openWhen(this, 'Open when you miss me: Close your eyes and remember our last hug. I am always right there with you in spirit. ❤️')">Miss Me</div>
+                <div class="ow-envelope" onclick="openWhen(this, 'Open when you are sad: Take a deep breath. You are so strong. Whatever it is, we will get through it together. I am here. 🌸')">Are Sad</div>
+                <div class="ow-envelope" onclick="openWhen(this, 'Open when you need a hug: Consider yourself wrapped in the tightest, warmest hug right now. I love you endlessly. 🤗')">Need a Hug</div>
+                <div class="ow-envelope" onclick="openWhen(this, 'Open when you cannot sleep: Count the stars, and know that I am looking at the same moon, thinking of you. Sweet dreams, my girl. 🌙')">Can't Sleep</div>
+            </div>
+        </section>
+
+        <!-- 9. Infinite Love -->
+        <section class="section">
+            <h2>♾️ Infinite Love</h2>
+            <div class="infinity-container">
+                <div class="infinity-heart">❤️</div>
+            </div>
+            <button id="love-btn" class="big-btn">Tap for Love</button>
+            <p id="love-message">Tap the button!</p>
+        </section>
+
+        <!-- 10. Final Surprise -->
+        <section class="section finale">
+            <h1>Happy Birthday,<br>My Niru Manika ❤️</h1>
+            <p>No matter how many birthdays come, I hope I get to celebrate many more with you. You are special to me, today and always.</p>
+            <button onclick="triggerFireworks()" class="big-btn">Celebrate! 🎆</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
